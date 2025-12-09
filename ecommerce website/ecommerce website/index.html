@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Glimmer Cart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Basic Modal & Toast Styles (you can move to style.css later) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #aaa;
+    }
+    .close:hover { color: #000; }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #c2185b; }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #333;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 8px;
+      opacity: 0;
+      transition: all 0.4s;
+      z-index: 1001;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.hide { transform: translateX(-50%) translateY(100px); opacity: 0; }
+
+    /* Nav user section */
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+    }
+    .user-section a, .user-section span {
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .user-section a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <h2>🎄 Glimmer Cart</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#offers">Christmas Offers</a></li>
+      <li><a href="#cart">Cart</a></li>
+    </ul>
+
+    <!-- User Login / Logout Section -->
+    <div class="user-section" id="userSection">
+      <a href="#" onclick="openAuthModal('login')">Login</a>
+      <span>|</span>
+      <a href="#" onclick="openAuthModal('signup')">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="section">
+    <h1>Trending Christmas Deals</h1>
+    <div class="container">
+      <div class="products">
+        <div class="product"><img src="tshirt.jpeg"><h3>T-Shirt</h3><p>₹500</p><button onclick="addToCart('T-Shirt',500)">Add</button></div>
+        <div class="product"><img src="shoe.jpeg"><h3>Shoes</h3><p>₹1200</p><button onclick="addToCart('Shoes',1200)">Add</button></div>
+        <div class="product"><img src="watch.jpeg"><h3>Watch</h3><p>₹1500</p><button onclick="addToCart('Watch',1500)">Add</button></div>
+        <div class="product"><img src="bag.jpeg"><h3>Bag</h3><p>₹900</p><button onclick="addToCart('Bag',900)">Add</button></div>
+        <div class="product"><img src="cap.jpeg"><h3>Cap</h3><p>₹300</p><button onclick="addToCart('Cap',300)">Add</button></div>
+        <div class="product"><img src="perfume.jpeg"><h3>Perfume</h3><p>₹800</p><button onclick="addToCart('Perfume',800)">Add</button></div>
+        <div class="product"><img src="wallet.jpeg"><h3>Wallet</h3><p>₹400</p><button onclick="addToCart('Wallet',400)">Add</button></div>
+        <div class="product"><img src="sunglass.jpeg"><h3>Sunglasses</h3><p>₹700</p><button onclick="addToCart('Sunglasses',700)">Add</button></div>
+        <div class="product"><img src="mobile.jpeg"><h3>Mobile</h3><p>₹56000</p><button onclick="addToCart('Mobile',56000)">Add</button></div>
+        <div class="product"><img src="headphones.jpeg"><h3>Headphones</h3><p>₹2000</p><button onclick="addToCart('Headphones',2000)">Add</button></div>
+        <div class="product"><img src="lap.jpeg"><h3>Laptop</h3><p>₹45000</p><button onclick="addToCart('Laptop',45000)">Add</button></div>
+        <div class="product"><img src="maxi.webp"><h3>Maxi</h3><p>₹1500</p><button onclick="addToCart('Maxi',1500)">Add</button></div>
+        <div class="product"><img src="dresss.jpeg"><h3>Dress</h3><p>₹1200</p><button onclick="addToCart('Dress',1200)">Add</button></div>
+        <div class="product"><img src="tripod.jpeg"><h3>Tripod</h3>Tripod</h3><p>₹900</p><button onclick="addToCart('Tripod',900)">Add</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART SECTION -->
+  <section id="cart" class="section about">
+    <h1>🛒 Your Cart</h1>
+    <ul id="cartList"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+  </section>
+
+  <!-- ABOUT & OFFERS (unchanged) -->
+  <section id="about" class="section about">
+    <h1>About Glimmer Cart</h1>
+    <p><strong>Glimmer Cart</strong> is a modern online shopping destination designed to bring you the best festive shopping experience with style, speed, and savings...</p>
+    <!-- Rest of your about content -->
+  </section>
+
+  <section id="offers" class="section offers">
+    <h1>🎄 Christmas Mega Offers</h1>
+    <div class="offer-grid">
+      <div>🎁 FLAT 50% OFF on Clothing</div>
+      <div>🎧 30% OFF on Electronics</div>
+      <div>🎄 Buy 2 Get 1 Free</div>
+      <div>⚡ Extra ₹500 OFF above ₹4999</div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL (Login / Sign Up) -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAuthModal()">&times;</span>
+      <h2 id="modalTitle">Login to Glimmer Cart</h2>
+      <form id="authForm">
+        <div id="signupNameField" style="display:none;">
+          <input type="text" id="signupName" placeholder="Full Name" required>
+          <br><br>
+        </div>
+        <input type="email" id="authEmail" placeholder="Email" required><br><br>
+        <input type="password" id="authPassword" placeholder="Password" required><br><br>
+        <button type="submit" id="authButton">Login</button>
+      </form>
+      <p style="margin-top:15px; font-size:14px;" id="toggleText">
+        Don't have an account? <a href="#" onclick="toggleAuthMode()">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
